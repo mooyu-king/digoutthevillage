@@ -1,4 +1,4 @@
-const CACHE = 'village-guide-ec9de02092c96f71';
+const CACHE = 'village-guide-81aa494009272ff2';
 const PAGES = new Set(["/","/every-last-grain/","/about/","/privacy/","/contact/","/terms/"]);
 const ASSETS = new Set(["/dig-out-the-village-digging.webp","/dig-out-the-village-homes.webp","/dig-out-the-village-icon-192.png","/dig-out-the-village-icon-512.png","/dig-out-the-village-logo.svg","/dig-out-the-village-logo.webp","/dig-out-the-village-snow-layers.webp","/dig-out-the-village-village.webp","/dig-out-the-village-workshop.webp","/digoutthevillage-every-last-grain-cover.webp","/digoutthevillage-every-last-grain-lot.webp","/digoutthevillage-every-last-grain-settings.webp","/digoutthevillage-every-last-grain-spoon.webp","/every-last-grain-ui.js","/every-last-grain.css","/manifest.webmanifest","/site.css?v=3fb1533c48e75bce","/site.js?v=3e9f7cfc333b203a"]);
 const OFFLINE = '/offline/';
