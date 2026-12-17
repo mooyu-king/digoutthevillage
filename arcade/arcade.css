@@ -86,3 +86,8 @@ main.arc-page{display:block;padding:0 0 16px;width:min(1080px,94%);margin:0 auto
 @media(prefers-reduced-motion:reduce){.arc-marquee>span{animation:none}}
 
 .arc-page .arc-lead p{text-align:left}.arc-news{position:relative;inset:auto;z-index:1;flex-direction:row;max-height:66px}.arc-header{position:relative!important;inset:auto!important}.arc-page .arc-copy p{text-align:left}.arc-page .arc-lead a{display:inline-flex;align-items:center;min-height:44px}.arc-drill .arc-next{min-height:44px}.arc-player.arc-full{overflow:auto}.arc-marquee>span{min-width:200%}.arc-header nav a{min-height:44px;display:flex;align-items:center}
+
+.header-inner nav .grain-menu .arc-grain-links{position:absolute;top:100%;inset-inline-end:0;z-index:15;display:grid;max-height:46vh;overflow:auto;min-width:185px;padding:4px;border-radius:12px;border:1px solid #395d70;background:#102534;box-shadow:0 8px 28px #0003}
+.header-inner nav .grain-menu:not([open]) .arc-grain-links{display:none}
+.header-inner nav .grain-menu .arc-grain-links a:not(.button){position:static;justify-content:start;min-height:44px;border:0}
+.header-inner nav .grain-menu .arc-grain-links a:not(.button):is(:hover,:focus-visible){background:#1f4151}

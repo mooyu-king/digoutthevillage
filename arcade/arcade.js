@@ -8,6 +8,15 @@
  if(!bar||!f||!select('main'))return
  let menu=select('.play-more-menu,.medical-more nav,.medical-more>div,.play-dropdown,.grain-menu,details[data-play] nav')
  if(!menu){let m=[...bar.querySelectorAll('details')].find(x=>/play more/i.test(x.querySelector('summary')?.textContent));menu=m?.querySelector('nav,div')||m}
+ if(menu?.classList.contains('grain-menu')){
+   let group=menu.querySelector('.arc-grain-links')
+   if(!group){
+    group=el('div','arc-grain-links','')
+    group.append(...menu.querySelectorAll(':scope > a'))
+    menu.append(group)
+   }
+   menu=group
+ }
  if(menu){
  for(const g of data)if(!menu.querySelector('a[href="'+g.path+'"]')){
  const l=el('a','arc-menu-link',g.title);l.href=g.path;const first=menu.querySelector('a');if(first)first.before(l);else menu.append(l)
