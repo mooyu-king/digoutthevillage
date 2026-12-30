@@ -91,3 +91,12 @@ main.arc-page{display:block;padding:0 0 16px;width:min(1080px,94%);margin:0 auto
 .header-inner nav .grain-menu:not([open]) .arc-grain-links{display:none}
 .header-inner nav .grain-menu .arc-grain-links a:not(.button){position:static;justify-content:start;min-height:44px;border:0}
 .header-inner nav .grain-menu .arc-grain-links a:not(.button):is(:hover,:focus-visible){background:#1f4151}
+
+.arc-root .arc-page button,.arc-root .arc-page summary,.arc-root .arc-header a,.arc-root .arc-header summary{min-height:44px;min-width:44px}
+.arc-root :focus-visible{outline:3px solid var(--aac);outline-offset:3px}
+.arc-root .arc-window.arc-running{aspect-ratio:16/9;height:auto}
+.arc-root .arc-page button:active{filter:brightness(.86)}
+.arc-root .arc-page,.arc-root .arc-section,.arc-root .arc-drill,.arc-root .arc-tools{min-width:0;overflow-wrap:anywhere}
+.arc-root .arc-tools{flex-wrap:wrap}
+.arc-root .arc-section img{height:auto;object-fit:contain}
+@media(max-width:600px){.arc-root .arc-header{gap:6px;flex-wrap:wrap}.arc-root .arc-header summary,.arc-root .arc-header a{display:flex;align-items:center}}

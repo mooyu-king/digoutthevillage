@@ -1,5 +1,5 @@
 (()=>{
- const data=[{"title":"Block Puzzle Torture","path":"/block-puzzle-torture/","cover":"/arcade/block-puzzle-torture/puzzletorture-bay-preview.webp","source":"https://puzzletorture.org","hook":"Leave enough room for the last crew","drill":[["survey","Where should a long piece go?","Along a long shore","Across a tiny cove","0","Save the cove for a compact shape."],["landing","A crew member is one tile short of a heart. Which part matters?","Any corner","The face","1","The heart checks the tile under the face."]]}],host=location.hostname,home=()=>location.pathname==='/',select=s=>document.querySelector(s)
+ const data=[{"title":"Block Puzzle Torture","path":"/block-puzzle-torture/","cover":"/arcade/block-puzzle-torture/puzzletorture-bay-preview.webp","source":"https://puzzletorture.org","hook":"Leave enough room for the last crew","drill":[["survey","Where should a long piece go?","Along a long shore","Across a tiny cove","0","Save the cove for a compact shape."],["landing","A crew member is one tile short of a heart. Which part matters?","Any corner","The face","1","The heart checks the tile under the face."]]},{"player":"/player/pokemon-puzzle/","title":"Pokémon Puzzle","path":"/pokemon-puzzle/","cover":"/arcade/pokemon-puzzle/digoutthevillage-pokemon-puzzle-0.webp","source":"https://puzzletorture.org","hook":"Plot a Route Through the Shields","drill":[["Route choice","The meter is full and a corner has one layer. Which route ends the level?","Clear through the corner","Charge elsewhere","0","The covered position is the remaining objective."],["Depth check","Two shield layers remain on a square. What does a normal three tile pass remove directly?","Both layers","One layer","1","Plan another pass unless a bonus removes the second layer."]]}],host=location.hostname,home=()=>location.pathname==='/',select=s=>document.querySelector(s)
  const el=(tag,c,html)=>{const x=document.createElement(tag);x.className=c;x.innerHTML=html;return x}
  const links=data.map(g=>'<a href="'+g.path+'">'+g.title+'</a>').join('')
  const cards=data.map(g=>'<a href="'+g.path+'"><img loading="lazy" width="160" height="90" alt="'+g.title+' game cover" src="'+g.cover+'"><span><b>'+g.title+'</b><small>'+g.hook+'</small></span><span aria-hidden="true">↗</span></a>').join('')
@@ -62,9 +62,9 @@
  open.onclick=()=>{
  stop();frame?.remove();delete player.dataset.ready
  frame=document.createElement('iframe');frame.title=current.title;frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin'
- frame.src=current.source+'/play/';box.classList.add('arc-running');open.hidden=true;back.hidden=false;box.append(frame);msg.textContent='Opening game…';box.scrollIntoView({block:'center',behavior:'instant'})
+ frame.src=current.source+(current.player||'/play/');box.classList.add('arc-running');open.hidden=true;back.hidden=false;box.append(frame);msg.textContent='Opening game…';box.scrollIntoView({block:'center',behavior:'instant'})
  timer=setInterval(()=>frame?.contentWindow?.postMessage('check-game',current.source),350)
- deadline=setTimeout(()=>{reset();msg.textContent='The game did not respond. Try again or open the official site.';open.querySelector('span').textContent='Try again'},22000)
+ deadline=setTimeout(()=>{reset();msg.textContent='The game did not respond. Check your connection and try again.';open.querySelector('span').textContent='Try again'},22000)
  }
  back.onclick=reset
  zoom.onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}
